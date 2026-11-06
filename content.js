@@ -1,14 +1,20 @@
 const style = document.createElement("style");
 style.textContent = `
 .amazon-clear-enabled div.s-result-item.AdHolder,
+.amazon-clear-enabled div.s-result-item.s-widget-oam-asins,
 .amazon-clear-enabled div.s-result-item:has(a[href*="/sspa/click"]),
 .amazon-clear-enabled div.s-result-item:has(.puis-sponsored-label-text),
-.amazon-clear-enabled div.s-result-item:has(a[href*="sponsored-ads.amazon.com"]),
+.amazon-clear-enabled div.s-result-item:has(a[href*="sponsored-ads.amazon."]),
 .amazon-clear-enabled div.s-result-item:has([data-card-metrics-id*="sb-themed-collection"]),
 .amazon-clear-enabled div.s-result-item:has(.sb-video-creative),
 .amazon-clear-enabled div.s-result-item:has([data-card-metrics-id*="loom-desktop-inline-slot"]),
-.amazon-clear-enabled div.s-result-item:has(a[href*="aax-us-east-retail-direct.amazon.com"]),
+.amazon-clear-enabled div.s-result-item:has(a[href*="-retail-direct.amazon."]),
 .amazon-clear-enabled div.s-result-item:has(video[aria-label*="Sponsored video"]),
+.amazon-clear-enabled div.s-result-item:has([cel_widget_id*="HAUL_ASIN_RECOMMENDATION"]),
+.amazon-clear-enabled div.s-result-item:has(span[data-component-type="haul-asin-recommendation-widget"]),
+.amazon-clear-enabled div.s-result-item:has(a[href*="/haul/store"]),
+.amazon-clear-enabled div.s-result-item:has(.haul-asin-recommendation-styled-title),
+.amazon-clear-enabled div.s-result-item:has([template="ZUMA_OAM_ASINS"]),
 .amazon-clear-hidden {
 	display: none !important;
 }
@@ -50,14 +56,20 @@ document.documentElement.append(style);
 
 const adSelectors = [
   "div.s-result-item.AdHolder",
+  "div.s-result-item.s-widget-oam-asins",
   'div.s-result-item:has(a[href*="/sspa/click"])',
   "div.s-result-item:has(.puis-sponsored-label-text)",
-  'div.s-result-item:has(a[href*="sponsored-ads.amazon.com"])',
+  'div.s-result-item:has(a[href*="sponsored-ads.amazon."])',
   'div.s-result-item:has([data-card-metrics-id*="sb-themed-collection"])',
   "div.s-result-item:has(.sb-video-creative)",
   'div.s-result-item:has([data-card-metrics-id*="loom-desktop-inline-slot"])',
-  'div.s-result-item:has(a[href*="aax-us-east-retail-direct.amazon.com"])',
+  'div.s-result-item:has(a[href*="-retail-direct.amazon."])',
   'div.s-result-item:has(video[aria-label*="Sponsored video"])',
+  'div.s-result-item:has([cel_widget_id*="HAUL_ASIN_RECOMMENDATION"])',
+  'div.s-result-item:has(span[data-component-type="haul-asin-recommendation-widget"])',
+  'div.s-result-item:has(a[href*="/haul/store"])',
+  "div.s-result-item:has(.haul-asin-recommendation-styled-title)",
+  'div.s-result-item:has([template="ZUMA_OAM_ASINS"])',
 ].join(",");
 
 function hideInlineAds() {

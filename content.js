@@ -15,6 +15,8 @@ style.textContent = `
 .amazon-clear-enabled div.s-result-item:has(a[href*="/haul/store"]),
 .amazon-clear-enabled div.s-result-item:has(.haul-asin-recommendation-styled-title),
 .amazon-clear-enabled div.s-result-item:has([template="ZUMA_OAM_ASINS"]),
+.amazon-clear-enabled div.s-result-item:has([cel_widget_id*="featured-brands-search-top"]),
+.amazon-clear-enabled div.s-result-item:has([data-card-metrics-id*="featured-brands-search-top"]),
 .amazon-clear-hidden {
 	display: none !important;
 }
@@ -70,6 +72,8 @@ const adSelectors = [
   'div.s-result-item:has(a[href*="/haul/store"])',
   "div.s-result-item:has(.haul-asin-recommendation-styled-title)",
   'div.s-result-item:has([template="ZUMA_OAM_ASINS"])',
+  'div.s-result-item:has([cel_widget_id*="featured-brands-search-top"])',
+  'div.s-result-item:has([data-card-metrics-id*="featured-brands-search-top"])',
 ].join(",");
 
 function hideInlineAds() {

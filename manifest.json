@@ -1,7 +1,7 @@
 {
 	"manifest_version": 3,
 	"name": "Amazon Clear",
-	"version": "0.3",
+	"version": "0.4",
 	"description": "Filters out inline sponsored ad results on Amazon search pages. Enabled by default, toggle on/off with the icon.",
 	"icons": {
 		"16": "images/icon16.png",

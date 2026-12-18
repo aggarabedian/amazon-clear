@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
 	"name": "Amazon Clear",
-	"version": "0.4",
-	"description": "Filters out inline sponsored ad results on Amazon search pages. Enabled by default, toggle on/off with the icon.",
+	"version": "0.5.0",
+	"description": "Filters out sponsored ads, videos, and promo carousels on Amazon search pages. Toggle or report uncaught ads from the popup.",
 	"icons": {
 		"16": "images/icon16.png",
 		"32": "images/icon32.png",
@@ -10,7 +10,8 @@
 		"128": "images/icon128.png"
 	},
 	"action": {
-		"default_title": "Toggle Amazon Clear",
+		"default_title": "Amazon Clear",
+		"default_popup": "popup.html",
 		"default_icon": {
 			"16": "images/icon16-enabled.png",
 			"32": "images/icon32-enabled.png",
@@ -24,7 +25,7 @@
 	"permissions": ["storage"],
 	"content_scripts": [
 		{
-			"matches": [				
+			"matches": [
 				"*://*.amazon.com/s*",
 				"*://*.amazon.ca/s*",
 				"*://*.amazon.co.uk/s*",
@@ -33,7 +34,8 @@
 				"*://*.amazon.de/s*",
 				"*://*.amazon.fr/s*",
 				"*://*.amazon.es/s*",
-				"*://*.amazon.it/s*"],
+				"*://*.amazon.it/s*"
+			],
 			"js": ["content.js"],
 			"run_at": "document_start"
 		}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amazon Clear</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="brand-main">amazon</span><span class="brand-accent">clear</span>
+      </div>
+      <span class="version" id="version-label"></span>
+    </header>
+
+    <main class="body">
+      <section class="update-card" id="update-card" hidden>
+        <div class="update-title">
+          What’s new in v<span id="update-version"></span>
+        </div>
+        <ul class="update-list">
+          <li>Click the icon to open this menu and toggle filtering.</li>
+          <li>Use <strong>Report an uncaught ad</strong> to send anonymous layout info.</li>
+        </ul>
+        <div class="update-actions">
+          <button type="button" class="update-dismiss" id="dismiss-update-btn">
+            Got it
+          </button>
+          <a
+            class="update-review-link"
+            id="review-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Leave a review
+          </a>
+        </div>
+      </section>
+
+      <div class="row">
+        <div class="status">
+          <span class="status-dot" id="status-dot"></span>
+          <span class="status-text" id="status-text">Enabled</span>
+        </div>
+        <label class="switch" aria-label="Toggle Amazon Clear">
+          <input type="checkbox" id="toggle-enabled" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <hr class="divider" />
+
+      <button type="button" class="report-btn" id="report-btn" disabled>
+        Report an uncaught ad
+      </button>
+      <p class="hint" id="report-hint">Checking current tab…</p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
